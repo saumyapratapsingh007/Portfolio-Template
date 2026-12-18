@@ -1,54 +1,23 @@
-import { sampleReels } from './sample-work-data.js';
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelectorAll('.sample-card').forEach((card, i) => {
-  const data = sampleReels[i];
-  const surface = card.querySelector('.sample-card__surface');
-  const video = card.querySelector('video');
-  const link = card.querySelector('a');
-  surface.addEventListener('pointermove', e => {
-    if (reduce.matches || e.pointerType === 'touch') return;
-    const box = surface.getBoundingClientRect();
-    surface.style.setProperty('--rx', `${(0.5-(e.clientY-box.top)/box.height)*10}deg`);
-    surface.style.setProperty('--ry', `${((e.clientX-box.left)/box.width-0.5)*10}deg`);
-  });
-  surface.addEventListener('pointerleave', () => {
-    surface.style.removeProperty('--rx');surface.style.removeProperty('--ry');
-  });
-  if (data?.instagramUrl) {
-    try {
-      const url = new URL(data.instagramUrl);
-      if (url.protocol === 'https:' && /^(www\.)?instagram\.com$/.test(url.hostname)) {
-        link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
-        link.removeAttribute('aria-disabled');link.textContent='View on Instagram ↗';
-      }
-    } catch {}
-  }
-  // Drive embeds keep playback on this page without using GitHub/Vercel media storage.
-  if (data?.driveFileId) {
-    const id = data.driveFileId;
-    if (/^[a-zA-Z0-9_-]+$/.test(id)) {
-      const frame = document.createElement('iframe');
-      frame.className = 'sample-card__drive';
-      frame.src = `https://drive.google.com/file/d/${id}/preview`;
-      frame.title = `${data.title || 'Portfolio video'} — Google Drive video player`;
-      frame.loading = 'lazy';
-      frame.allow = 'autoplay; fullscreen; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      video.hidden = true;
-      surface.querySelector('.sample-card__placeholder').hidden = true;
-      surface.removeAttribute('tabindex');
-      surface.setAttribute('aria-label', frame.title);
-      surface.append(frame);
-    }
-    return;
-  }
-  if (!data?.video) return;
-  video.src=data.video;video.hidden=false;video.controls=true;video.autoplay=!reduce.matches;
-  surface.querySelector('.sample-card__placeholder').hidden=true;
-  surface.removeAttribute('tabindex');surface.setAttribute('aria-label',data.title || `Sample reel ${i+1}`);
-  video.addEventListener('error',()=>{video.hidden=true;surface.querySelector('.sample-card__placeholder').hidden=false;});
-  new IntersectionObserver(([entry])=>{
-    if (entry.isIntersecting && !reduce.matches) video.play().catch(()=>{});else video.pause();
-  },{threshold:.25}).observe(video);
-});
+import { driveSamples } from './drive-samples.js';
+const host = document.querySelector('.sample-work__grid');
+const css = document.createElement('link'); css.rel='stylesheet';css.href='src/sample-carousel.css';document.head.append(css);
+host.className='samples-cylinder';host.replaceChildren();
+host.tabIndex=0;host.setAttribute('aria-label','Video samples. Use left and right arrows to browse.');
+const stage=document.createElement('div');stage.className='samples-stage';host.append(stage);
+const controls=document.createElement('div');controls.className='samples-controls';
+controls.innerHTML='<button type="button" aria-label="Previous video">←</button><span aria-live="polite"></span><button type="button" aria-label="Next video">→</button>';
+host.append(controls);
+const dialog=document.createElement('dialog');dialog.className='samples-player';dialog.setAttribute('aria-label','Sample video player');
+dialog.innerHTML='<button type="button" autofocus>Close ×</button><div></div><a target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>';document.body.append(dialog);
+dialog.querySelector('button').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>dialog.querySelector('div').replaceChildren());
+let selected=0,startX=null;
+function openVideo(i){const item=driveSamples[i];const frame=document.createElement('iframe');frame.src=`https://drive.google.com/file/d/${item.id}/preview`;frame.title=`Sample ${i+1}`;frame.allow='autoplay; fullscreen; picture-in-picture';frame.allowFullscreen=true;dialog.querySelector('div').replaceChildren(frame);dialog.querySelector('a').href=`https://drive.google.com/file/d/${item.id}/view`;dialog.showModal();}
+function render(){stage.replaceChildren();for(let offset=-3;offset<=3;offset++){const i=(selected+offset+driveSamples.length)%driveSamples.length;const item=driveSamples[i];const card=document.createElement('button');card.type='button';card.className='samples-film';card.style.setProperty('--offset',offset);card.setAttribute('aria-label',`Play sample ${i+1}`);card.tabIndex=offset===0?0:-1;
+const img=document.createElement('img');img.src=`https://drive.google.com/thumbnail?id=${item.id}&sz=w600`;img.alt='';img.draggable=false;const play=document.createElement('span');play.textContent='▶';card.append(img,play);card.onclick=()=>offset===0?openVideo(i):move(offset);stage.append(card);}controls.querySelector('span').textContent=`${selected+1} / ${driveSamples.length}`;}
+function move(delta){selected=(selected+delta+driveSamples.length)%driveSamples.length;render();}
+controls.firstElementChild.onclick=()=>move(-1);controls.lastElementChild.onclick=()=>move(1);
+host.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}});
+stage.addEventListener('pointerdown',e=>{startX=e.clientX;});
+stage.addEventListener('pointerup',e=>{if(startX!==null&&Math.abs(e.clientX-startX)>35){move(e.clientX<startX?1:-1);}startX=null;});stage.addEventListener('pointercancel',()=>startX=null);
+render();
