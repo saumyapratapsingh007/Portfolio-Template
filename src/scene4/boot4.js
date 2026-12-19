@@ -26,7 +26,7 @@ export async function initGallery() {
   if (!section || !canvas || !deck || !person) return null;
 
   const gl = createGL(canvas);
-  if (!gl) section.classList.add('is-fallback', 'is-set');
+  if (!gl) { section.classList.add('is-set'); canvas.hidden = true; }
   const gallery = gl ? new Gallery(canvas, gl) : { par: {}, resize: (w,h) => fitCover(w,h), render() {} };
   if (gl) await gallery.load();
 

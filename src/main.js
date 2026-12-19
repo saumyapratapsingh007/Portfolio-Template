@@ -236,6 +236,7 @@ function degrade(reason) {
   console.warn('[gireesh] falling back:', reason);
   root.classList.remove('is-booting');
   root.classList.add('is-fallback');
+  if (!document.querySelector('#galleryDeck .g-card')) initGallery().catch(console.warn);
   boot.classList.add('is-done');
   for (const [, name] of CUES) root.classList.add(`is-${name}`);
   document.querySelector('.stage-wrap').insertAdjacentHTML('afterbegin',
