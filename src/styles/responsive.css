@@ -20,11 +20,11 @@
   .mobile-projects,.mobile-journey { display:block; padding:56px clamp(16px,5vw,36px); }
   .mobile-projects h2,.mobile-journey h2 { margin:0 0 28px; font:400 clamp(32px,7vw,56px)/1.15 var(--disp); color:var(--paper); }
   .mobile-projects__grid,.mobile-journey ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; padding:0; margin:0; list-style:none; }
-  .mobile-project.g-card { display:block; position:relative; inset:auto; width:100%; opacity:1; transform:none; color:var(--paper); background:#151418; border:1px solid #bba27c55; border-radius:10px; overflow:hidden; text-align:left; }
+  .mobile-project.g-card { display:block; position:relative; inset:auto; width:100%; opacity:1; transform:none; color:var(--paper); background:#151418; border:1px solid #e52a3255; border-radius:10px; overflow:hidden; text-align:left; }
   .mobile-project img { width:100%; aspect-ratio:4/3; object-fit:contain; background:#101114; }
   .mobile-project > span { display:block; padding:14px 12px; font:500 14px/1.4 var(--ui); letter-spacing:.06em; }
   .mobile-project:focus-visible { outline:2px solid var(--ink-hot); outline-offset:4px; }
-  .mobile-journey li { min-width:0; padding:12px; background:#151418; border:1px solid #bba27c44; border-radius:10px; }
+  .mobile-journey li { min-width:0; padding:12px; background:#151418; border:1px solid #e52a3244; border-radius:10px; }
   .mobile-journey img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px; }
   .mobile-journey h3 { font:500 16px/1.4 var(--ui); color:var(--ink-hot); }
   .mobile-journey p { font:400 15px/1.6 var(--ui); color:var(--paper); }

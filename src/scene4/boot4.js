@@ -26,12 +26,9 @@ export async function initGallery() {
   if (!section || !canvas || !deck || !person) return null;
 
   const gl = createGL(canvas);
-  if (!gl) {
-    section.classList.add('is-fallback', 'is-set');
-    return null;
-  }
-  const gallery = new Gallery(canvas, gl);
-  await gallery.load();
+  if (!gl) section.classList.add('is-fallback', 'is-set');
+  const gallery = gl ? new Gallery(canvas, gl) : { par: {}, resize: (w,h) => fitCover(w,h), render() {} };
+  if (gl) await gallery.load();
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const labels = [...section.querySelectorAll('.g-label')];
@@ -73,45 +70,26 @@ export async function initGallery() {
     portrait = w / h < 0.75;
     section.classList.toggle('is-portrait', portrait);
 
+    // A spaced spherical wall: every panel has its own non-overlapping cell.
     for (let i = 0; i < cards.length; i++) {
-      const c = CARDS[i];
-      const el = cards[i];
-      if (portrait) {
-        const p = PORTRAIT.get(i);
-        if (!p) { el.style.display = 'none'; continue; }
-        el.style.display = '';
-        const cw = p.w * w;
-        el.style.width = `${cw}px`;
-        el.style.left = `${p.cx * w - cw / 2}px`;
-        el.style.top = `${p.cy * h - (cw * c.box[3] / c.box[2]) / 2}px`;
-      } else {
-        el.style.display = '';
-        el.style.width = `${c.box[2] * f.s}px`;
-        el.style.left = `${c.box[0] * f.s + f.ox}px`;
-        el.style.top = `${c.box[1] * f.s + f.oy}px`;
-      }
+      const el = cards[i], col = i % 4, row = Math.floor(i / 4);
+      const cw = Math.min(w * .18, 290);
+      const ch = Math.min(h * .155, cw * .66);
+      el.style.display = '';
+      el.style.width = `${cw}px`;
+      el.style.height = `${ch}px`;
+      el.style.left = `${w * (.17 + col * .22) - cw / 2}px`;
+      el.style.top = `${h * (.15 + row * .205 + (Math.abs(col-1.5)-.5)*.018)}px`;
+      el.dataset.yaw = String((1.5-col)*14);
+      el.dataset.pitch = String((row-1)*-6);
     }
+    if (num) { num.style.left = 'auto'; num.style.right = '4%'; num.style.top = '5%'; }
+    const ph = h * .28;
+    person.style.width = `${ph * 2/3}px`;
+    person.style.height = `${ph}px`;
+    person.style.left = `${w/2-ph/3}px`;
+    person.style.top = `${h*.73}px`;
 
-    // the red 01 belongs to the composition, not the viewport corners: it
-    // rides just over the hero screen's top-left, where the reference puts it
-    if (num && !portrait) {
-      num.style.left = `${588 * f.s + f.ox}px`;
-      num.style.top = `${46 * f.s + f.oy}px`;
-      num.style.fontSize = `${Math.max(10, 15 * f.s)}px`;
-    }
-
-    // The figure keeps the plate's own cover mapping in EVERY orientation:
-    // he must sit exactly over the hole the extractor filled behind him, or
-    // the fill's soft edge reads as a box around his silhouette.
-    // Keep the owner's full-length portrait undistorted, anchored to the same stage position.
-    const portraitWidth = PERSON.w * 1.68;
-    const portraitHeight = portraitWidth * (1536 / 1024);
-    const centerX = PERSON.x + PERSON.w / 2;
-    const groundY = PERSON.y + PERSON.h;
-    person.style.width = `${portraitWidth * f.s}px`;
-    person.style.height = `${portraitHeight * f.s}px`;
-    person.style.left = `${(centerX - portraitWidth / 2) * f.s + f.ox}px`;
-    person.style.top = `${(groundY - portraitHeight) * f.s + f.oy}px`;
   }
   place();
   let resizeId;
@@ -167,20 +145,20 @@ export async function initGallery() {
     deck.style.transform =
       `rotateY(${(ptr.x * 2.1 * live).toFixed(3)}deg) `
       + `rotateX(${(-ptr.y * 1.4 * live).toFixed(3)}deg) `
-      + `scale(${(1 + sp * 0.045).toFixed(4)})`;
+      + `scale(${(1 + sp * 0.01).toFixed(4)})`;
 
     for (let i = 0; i < cards.length; i++) {
-      if (portrait && !PORTRAIT.get(i)) continue;
+
       const el = cards[i];
       const d = CARDS[i].depth;
       const e = popEase(cardIn(s.deck, rank[i], cards.length));
       const rise = (1 - e) * (0.42 * window.innerHeight);
-      const str = (6 + (1 - d) * 26) * live;
+      const str = 4 * live;
       const tx = ptr.x * str;
       const ty = ptr.y * str * 0.55;
       el.style.transform =
         `translate3d(${tx.toFixed(2)}px, ${(ty + rise).toFixed(2)}px, 0) `
-        + `rotateX(${((1 - e) * -24).toFixed(2)}deg) `
+        + `rotateX(${((1 - e) * -24 + Number(el.dataset.pitch)).toFixed(2)}deg) rotateY(${el.dataset.yaw}deg) `
         + `rotateZ(${((1 - e) * (i % 2 ? 3.5 : -3.5)).toFixed(2)}deg) `
         + `scale(${(0.84 + e * 0.16).toFixed(4)})`;
       const op = Math.min(1, Math.max(0, e * 2.4));

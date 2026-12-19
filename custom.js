@@ -1,4 +1,4 @@
-import { CARDS } from './src/scene4/layout4.js';
+import './src/work-carousel.js';
 
 // Instant chapter navigation skips intervening cinematic scenes.
 const targets = { Home: 'top', Work: 'gallery', About: 'profile', Journey: 'chrono', Contact: 'fin' };
@@ -25,35 +25,6 @@ document.querySelectorAll('[data-nav], .hdr__mark').forEach(anchor => {
   });
 });
 window.addEventListener('hashchange', () => jumpTo(location.hash.slice(1)));
-// The original artwork is a reference preview, not yet replaced with owner's verified media.
-// Disclose the absence of portfolio films instead of inventing case studies or credits.
-const dlg = document.createElement('dialog');
-dlg.className = 'work-dialog';
-dlg.setAttribute('aria-labelledby', 'workDialogTitle');
-dlg.innerHTML = '<p class="work-dialog__over">CREATIVE PRACTICE / PORTFOLIO</p><h2 id="workDialogTitle"></h2><p></p><p class="work-dialog__note">Film samples, credits and project links will appear once verified media is supplied.</p><button type="button">Close</button>';
-document.body.append(dlg);
-dlg.querySelector('button').addEventListener('click', () => dlg.close());
-dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-const categories = [
- 'AI Short Films & Conceptual Videos',
- 'Product & Brand Shoots for Social Media Campaigns',
- 'Social Media Influencer Content & Vlogging',
- 'Creative Graphic Designs & AI Artworks',
- 'Script Writing, Direction & Voiceover Projects',
- 'Photography & Drone Shoots',
- 'Modeling, Acting & On-Camera Projects',
-];
-const discipline = [0,1,2,3,4,5,6,1,1,2,4,5];
-document.addEventListener('click', (event) => {
-  const card = event.target.closest('.g-card');
-  if (!card) return;
-  const i = Number(card.dataset.i);
-  dlg.querySelector('h2').textContent = CARDS[i]?.title || 'Creative work';
-  dlg.querySelector('p:not([class])').textContent = categories[discipline[i]] || 'Creative production';
-  dlg.showModal();
-});
-
-
 // Six creative satellites circle the IDEAS INTO CINEMA core on independent,
 // gently tilted elliptical orbits. Labels stay upright, like real planets' names.
 // No external animation library; pause when offscreen to spare battery.

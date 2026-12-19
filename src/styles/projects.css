@@ -138,7 +138,7 @@
   font-size: clamp(10px, 0.92vw, 15px);
   font-weight: 500;
   letter-spacing: 0.52em;
-  color: #d8b183;
+  color: #ef3339;
 }
 .g-label--projects::after,
 .g-label--ideas::after,
