@@ -64,9 +64,11 @@ function openCategory(index, trigger) {
     card.addEventListener('click',()=>{if(moved)return; if(selected===i)play();else {selected=i;arrange();}});
     return card;
   });
+  dialog.classList.add('is-opening');
   $('.work-ring').replaceChildren(...cards);
   previousOverflow=document.body.style.overflow; document.body.style.overflow='hidden';
   dialog.showModal(); arrange(); $('.work-close').focus();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>dialog.classList.remove('is-opening')));
 }
 document.addEventListener('click',e=>{const card=e.target.closest('.g-card');if(card)openCategory(Number(card.dataset.i),card);});
 $('.work-close').addEventListener('click',()=>dialog.close());
