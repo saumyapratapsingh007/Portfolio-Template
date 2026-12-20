@@ -1,861 +1,491 @@
 import { driveSamples } from './drive-samples.js';
-// Visual-content taxonomy from sparse frames across every clip, not authorship credits.
+// One primary category per video, based on sampled visual content, not authorship credits.
 // No matching vlogs or standalone photography/drone work were present.
 const assignments = [
   {
-    "categories": [
-      1,
-      8
-    ],
-    "label": "Protein bar advertisement"
+    "label": "Protein bar advertisement",
+    "category": 1
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "Cinematic action sequence"
+    "label": "Cinematic action sequence",
+    "category": 0
   },
   {
-    "categories": [
-      1,
-      8
-    ],
-    "label": "Polo apparel campaign"
+    "label": "Polo apparel campaign",
+    "category": 1
   },
   {
-    "categories": [
-      1,
-      8
-    ],
-    "label": "Fashion showcase"
+    "label": "Fashion showcase",
+    "category": 1
   },
   {
-    "categories": [
-      2,
-      6
-    ],
-    "label": "Content creation presenter"
+    "label": "Content creation presenter",
+    "category": 2
   },
   {
-    "categories": [
-      2,
-      6,
-      4
-    ],
-    "label": "Action scene breakdown"
+    "label": "Action scene breakdown",
+    "category": 2
   },
   {
-    "categories": [
-      1,
-      8
-    ],
-    "label": "Gaming controller commercial"
+    "label": "Gaming controller commercial",
+    "category": 1
   },
   {
-    "categories": [
-      2,
-      6
-    ],
-    "label": "AI campaign presenter"
+    "label": "AI campaign presenter",
+    "category": 2
   },
   {
-    "categories": [
-      1,
-      8
-    ],
-    "label": "Handbag campaign"
+    "label": "Handbag campaign",
+    "category": 1
   },
   {
-    "categories": [
-      8,
-      7
-    ],
-    "label": "Product advertising showreel"
+    "label": "Product advertising showreel",
+    "category": 8
   },
   {
-    "categories": [
-      1,
-      8
-    ],
-    "label": "Fashion apparel showcase"
+    "label": "Fashion apparel showcase",
+    "category": 1
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "Mythological film montage"
+    "label": "Mythological film montage",
+    "category": 0
   },
   {
-    "categories": [
-      3,
-      2
-    ],
-    "label": "Animated promotional poster"
+    "label": "Animated promotional poster",
+    "category": 3
   },
   {
-    "categories": [
-      2,
-      3
-    ],
-    "label": "Handbag campaign workflow"
+    "label": "Handbag campaign workflow",
+    "category": 2
   },
   {
-    "categories": [
-      8,
-      7
-    ],
-    "label": "Sneaker concept"
+    "label": "Sneaker concept",
+    "category": 8
   },
   {
-    "categories": [
-      0,
-      3
-    ],
-    "label": "Superhero transformation"
+    "label": "Superhero transformation",
+    "category": 0
   },
   {
-    "categories": [
-      1,
-      8
-    ],
-    "label": "Textured shirt showcase"
+    "label": "Textured shirt showcase",
+    "category": 1
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Moon delivery concept"
+    "label": "Moon delivery concept",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "Classroom action sequence"
+    "label": "Classroom action sequence",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "Mountain action sequence"
+    "label": "Mountain action sequence",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "City action sequence"
+    "label": "City action sequence",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "Creature battle sequence"
+    "label": "Creature battle sequence",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "City and palace narrative"
+    "label": "City and palace narrative",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Delivery sports concept"
+    "label": "Delivery sports concept",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "Hospital drama"
+    "label": "Hospital drama",
+    "category": 0
   },
   {
-    "categories": [
-      8,
-      7
-    ],
-    "label": "Washing machine campaign"
+    "label": "Washing machine campaign",
+    "category": 8
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Life story campaign"
+    "label": "Life story campaign",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Office insect repellent campaign"
+    "label": "Office insect repellent campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Family protection campaign"
+    "label": "Family protection campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Domestic dialogue campaign"
+    "label": "Domestic dialogue campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0
-    ],
-    "label": "Temple fantasy"
+    "label": "Temple fantasy",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Romantic life story"
+    "label": "Romantic life story",
+    "category": 7
   },
   {
-    "categories": [
-      1,
-      8
-    ],
-    "label": "Lifestyle product montage"
+    "label": "Lifestyle product montage",
+    "category": 1
   },
   {
-    "categories": [
-      0
-    ],
-    "label": "School narrative"
+    "label": "School narrative",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Wedding comedy concept"
+    "label": "Wedding comedy concept",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Family product campaign"
+    "label": "Family product campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Mattress campaign"
+    "label": "Mattress campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Soft drink action campaign"
+    "label": "Soft drink action campaign",
+    "category": 7
   },
   {
-    "categories": [
-      2,
-      6,
-      7
-    ],
-    "label": "Agency presenter promotion"
+    "label": "Agency presenter promotion",
+    "category": 2
   },
   {
-    "categories": [
-      7,
-      3
-    ],
-    "label": "Creature brand concept"
+    "label": "Creature brand concept",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Pet food campaign"
+    "label": "Pet food campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "Romantic music video"
+    "label": "Romantic music video",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      2
-    ],
-    "label": "Delivery brand personification"
+    "label": "Delivery brand personification",
+    "category": 7
   },
   {
-    "categories": [
-      2,
-      3
-    ],
-    "label": "Birthday fantasy montage"
+    "label": "Birthday fantasy montage",
+    "category": 2
   },
   {
-    "categories": [
-      0,
-      2
-    ],
-    "label": "Nightlife comedy"
+    "label": "Nightlife comedy",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Emotional airline campaign"
+    "label": "Emotional airline campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Cockpit comedy"
+    "label": "Cockpit comedy",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      2
-    ],
-    "label": "Neighbourhood comedy"
+    "label": "Neighbourhood comedy",
+    "category": 0
   },
   {
-    "categories": [
-      1,
-      7,
-      8
-    ],
-    "label": "Jewellery narrative campaign"
+    "label": "Jewellery narrative campaign",
+    "category": 1
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Hospital narrative campaign"
+    "label": "Hospital narrative campaign",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      2
-    ],
-    "label": "Car journey comedy"
+    "label": "Car journey comedy",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      3
-    ],
-    "label": "Mythological fantasy"
+    "label": "Mythological fantasy",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      3
-    ],
-    "label": "Football dog concept"
+    "label": "Football dog concept",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Bedroom narrative campaign"
+    "label": "Bedroom narrative campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Pain relief campaign"
+    "label": "Pain relief campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Romantic comedy twist"
+    "label": "Romantic comedy twist",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      3
-    ],
-    "label": "Student fantasy"
+    "label": "Student fantasy",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Hair styling campaign"
+    "label": "Hair styling campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Street footwear campaign"
+    "label": "Street footwear campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Insurance fantasy"
+    "label": "Insurance fantasy",
+    "category": 7
   },
   {
-    "categories": [
-      2,
-      7
-    ],
-    "label": "Dussehra campaign"
+    "label": "Dussehra campaign",
+    "category": 2
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Top-down hygiene campaign"
+    "label": "Top-down hygiene campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Office brand narrative"
+    "label": "Office brand narrative",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      3
-    ],
-    "label": "Horror comedy concept"
+    "label": "Horror comedy concept",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Night street police comedy"
+    "label": "Night street police comedy",
+    "category": 0
   },
   {
-    "categories": [
-      10,
-      4,
-      2
-    ],
-    "label": "Script and production breakdown"
+    "label": "Script and production breakdown",
+    "category": 10
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Insurance hospital comedy"
+    "label": "Insurance hospital comedy",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Air conditioner rescue concept"
+    "label": "Air conditioner rescue concept",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Investment narrative campaign"
+    "label": "Investment narrative campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Festive chocolate campaign"
+    "label": "Festive chocolate campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      3,
-      8
-    ],
-    "label": "Mosquito repellent animation"
+    "label": "Mosquito repellent animation",
+    "category": 7
   },
   {
-    "categories": [
-      1,
-      7
-    ],
-    "label": "Elevator fashion campaign"
+    "label": "Elevator fashion campaign",
+    "category": 1
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Furniture concept"
+    "label": "Furniture concept",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      3
-    ],
-    "label": "Rooftop animal fantasy"
+    "label": "Rooftop animal fantasy",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Soft drink domestic campaign"
+    "label": "Soft drink domestic campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Family product comedy"
+    "label": "Family product comedy",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      2
-    ],
-    "label": "Dhanteras family campaign"
+    "label": "Dhanteras family campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Delivery app narrative"
+    "label": "Delivery app narrative",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      2
-    ],
-    "label": "Festive gifting campaign"
+    "label": "Festive gifting campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      3,
-      8
-    ],
-    "label": "Giant mattress fantasy"
+    "label": "Giant mattress fantasy",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8,
-      11
-    ],
-    "label": "Desert water campaign"
+    "label": "Desert water campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      2
-    ],
-    "label": "Festive delivery comedy"
+    "label": "Festive delivery comedy",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Health insurance campaign"
+    "label": "Health insurance campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Motorcycle tyre campaign"
+    "label": "Motorcycle tyre campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Smartphone campaign"
+    "label": "Smartphone campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      2
-    ],
-    "label": "Festive food and family"
+    "label": "Festive food and family",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Bank comedy"
+    "label": "Bank comedy",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      11
-    ],
-    "label": "Night street bottle campaign"
+    "label": "Night street bottle campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Salon hair straightener campaign"
+    "label": "Salon hair straightener campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Traffic comedy concept"
+    "label": "Traffic comedy concept",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Ice cream campaign"
+    "label": "Ice cream campaign",
+    "category": 7
   },
   {
-    "categories": [
-      1,
-      7
-    ],
-    "label": "Cultural fair apparel campaign"
+    "label": "Cultural fair apparel campaign",
+    "category": 1
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Wrestling narrative campaign"
+    "label": "Wrestling narrative campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      11
-    ],
-    "label": "Desert ensemble brand film"
+    "label": "Desert ensemble brand film",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Battery comedy campaign"
+    "label": "Battery comedy campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Snack shop campaign"
+    "label": "Snack shop campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "School comedy campaign"
+    "label": "School comedy campaign",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      3
-    ],
-    "label": "Pool transformation fantasy"
+    "label": "Pool transformation fantasy",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Snack brand comedy"
+    "label": "Snack brand comedy",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Pharmacy and family campaign"
+    "label": "Pharmacy and family campaign",
+    "category": 7
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Hospital and home campaign"
+    "label": "Hospital and home campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      3,
-      11
-    ],
-    "label": "Mountain meditation fantasy"
+    "label": "Mountain meditation fantasy",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Courtyard comedy"
+    "label": "Courtyard comedy",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      3
-    ],
-    "label": "Superhero festive concept"
+    "label": "Superhero festive concept",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Cold weather campaign"
+    "label": "Cold weather campaign",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Courtroom detergent campaign"
+    "label": "Courtroom detergent campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Period banquet narrative"
+    "label": "Period banquet narrative",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Wedding night narrative"
+    "label": "Wedding night narrative",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "Royal court and horseback film"
+    "label": "Royal court and horseback film",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Newton-inspired pen campaign"
+    "label": "Newton-inspired pen campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Restaurant date narrative"
+    "label": "Restaurant date narrative",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      3,
-      11
-    ],
-    "label": "Science fiction alien film"
+    "label": "Science fiction alien film",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Police station dialogue"
+    "label": "Police station dialogue",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Instant medicine delivery campaign"
+    "label": "Instant medicine delivery campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Wedding narrative campaign"
+    "label": "Wedding narrative campaign",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      0
-    ],
-    "label": "Education coaching campaign"
+    "label": "Education coaching campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      11
-    ],
-    "label": "Wedding ceremony film"
+    "label": "Wedding ceremony film",
+    "category": 0
   },
   {
-    "categories": [
-      7,
-      8
-    ],
-    "label": "Restaurant toothpaste campaign"
+    "label": "Restaurant toothpaste campaign",
+    "category": 7
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Romantic street comedy"
+    "label": "Romantic street comedy",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Airport narrative campaign"
+    "label": "Airport narrative campaign",
+    "category": 0
   },
   {
-    "categories": [
-      0,
-      7
-    ],
-    "label": "Family kitchen comedy"
+    "label": "Family kitchen comedy",
+    "category": 0
   }
 ];
 export const workCatalog = driveSamples.map((video, i) => ({ ...video, ...assignments[i] }));
-export const categoryVideos = index => workCatalog.filter(video => video.categories.includes(index));
+export const categoryVideos = index => workCatalog.filter(video => video.category === index);
